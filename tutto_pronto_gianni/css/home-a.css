@@ -1,0 +1,94 @@
+.anime,.piatti{background:var(--beige);color:var(--notte);padding-block:clamp(90px,12vw,180px);overflow-x:clip}
+.anime__in,.piatti__in,.menu__in{max-width:1320px;margin-inline:auto;padding-inline:var(--pad)}
+.anime{padding-top:clamp(24px,4vw,64px);padding-bottom:clamp(56px,7vw,100px)}
+.piatti{padding-top:clamp(40px,6vw,96px);padding-bottom:clamp(40px,5.5vw,80px)}
+
+.anime__hd{display:flex;flex-direction:column;align-items:center;text-align:center}
+.anime__hd .h2{margin-top:10px;max-width:16ch;text-wrap:balance}
+.anime__hd .coast{margin-top:30px}
+.anime__lista{display:grid;gap:clamp(64px,9vw,96px);margin-top:clamp(56px,7vw,96px)}
+.anime__voce{display:flex;flex-direction:column;align-items:center;text-align:center}
+.anime__oblo{position:relative;width:min(70vw,340px);aspect-ratio:1}
+.anime__foto{position:absolute;inset:7.4%;border-radius:50%;overflow:hidden;isolation:isolate}
+.anime__foto img{width:100%;height:100%;object-fit:cover}
+.anime__cornice{position:absolute;left:.73%;top:.73%;width:98.53%;height:auto;z-index:2;pointer-events:none}
+.anime__cornice--polpo{left:-.13%;top:-2.95%;width:117.62%}
+.anime__inc{position:absolute;z-index:3;height:auto;pointer-events:none}
+.anime__inc--pala{width:68%;right:-20%;bottom:-8%;rotate:-8deg}
+.anime__inc--cuoppo{width:57%;right:-17%;bottom:-10%;rotate:6deg}
+.anime__nome{font-family:Federo,serif;font-weight:400;font-size:clamp(28px,2.6vw,36px);line-height:1.1;margin-top:clamp(52px,5vw,64px)}
+.anime__desc{margin-top:10px;max-width:30ch;color:var(--mare)}
+.anime__link{display:inline-flex;align-items:center;gap:12px;margin-top:18px;padding:12px 2px;font:500 13px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid rgba(19,36,58,.3);transition:border-color .3s,color .3s,gap .3s var(--ease)}
+.anime__link svg{width:24px;height:10px;fill:none;stroke:currentColor;stroke-width:1.3}
+.anime__link:hover{color:var(--mare);border-color:var(--ottone);gap:16px}
+.anime__asporto{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin-top:22px}
+.anime__tag{display:inline-block;padding:8px 12px;background:var(--ottone);color:var(--notte);font:500 12px/1 Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.anime__asporto .btn{min-height:44px}
+
+.piatti__in{display:grid;gap:clamp(48px,7vw,80px);align-items:center}
+.piatti__media{display:flex;justify-content:center}
+.piatti__oblo{position:relative;width:min(84vw,640px);aspect-ratio:1;border-radius:50%;padding:12px;box-shadow:0 0 0 1px rgba(19,36,58,.55)}
+.piatti__foto{position:absolute;inset:12px;border-radius:50%;overflow:hidden;isolation:isolate}
+.piatti__foto::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 4px var(--ottone);pointer-events:none}
+.piatti__img{width:100%;height:100%;object-fit:cover}
+.piatti__txt .h2{margin-top:10px}
+.piatti__txt .coast{margin-top:26px}
+.piatti__inc{position:absolute;right:2%;bottom:-4%;width:22%;height:auto;z-index:3;filter:brightness(0);opacity:.8;pointer-events:none}
+.piatti__lista{list-style:none;margin-top:clamp(28px,4vw,44px);border-top:1px solid rgba(184,149,90,.55)}
+.piatti__lista li{border-bottom:1px solid rgba(184,149,90,.55)}
+.piatti__voce{display:grid;grid-template-columns:60px minmax(0,1fr);column-gap:14px;width:100%;padding:16px 0;text-align:left}
+.piatti__min{display:none}
+.piatti__testa{display:flex;align-items:baseline;gap:10px;min-width:0}
+.piatti__num{grid-row:span 2;font-family:Federo,serif;font-size:40px;line-height:1;color:var(--ottone)}
+.piatti__nome{min-width:0;font-family:Federo,serif;font-size:28px;line-height:1.15;transition:color .3s}
+.piatti__desc{grid-column:2;margin-top:6px;min-width:0;color:var(--mare);font-size:16px;line-height:1.45;max-width:46ch}
+.piatti__dots{flex:1 1 16px;min-width:16px;border-bottom:1.5px dotted rgba(19,36,58,.45);transform:translateY(-5px)}
+.piatti__prezzo{font-family:Kaushan,cursive;font-size:22px;color:var(--mare);white-space:nowrap}
+.piatti__voce[aria-pressed=true] .piatti__nome,.piatti__voce:hover .piatti__nome{color:var(--mare)}
+.piatti__voce[aria-pressed=true] .piatti__num{color:var(--notte)}
+.piatti__cta{margin-top:36px}
+
+.menu{position:relative;background:var(--notte);color:var(--crema);padding-block:clamp(90px,12vw,180px);padding-top:clamp(64px,8vw,128px);overflow:hidden;isolation:isolate}
+.menu__titolo{text-align:center;max-width:18ch;margin-inline:auto;text-wrap:balance}
+.menu__cards{display:grid;gap:28px;margin-top:clamp(48px,6vw,80px)}
+.menu__card{position:relative;display:flex;flex-direction:column;padding:clamp(36px,4vw,52px) clamp(24px,3.4vw,48px) clamp(28px,3vw,40px);background:rgba(13,26,43,.55);border:1px solid rgba(184,149,90,.45);text-align:center}
+.menu__card::before{content:"";position:absolute;inset:7px;border:1px solid rgba(184,149,90,.22);pointer-events:none}
+.menu__luce{position:absolute;inset:-1px;border:1px solid var(--ottone);box-shadow:0 0 22px rgba(255,244,214,.18),inset 0 0 22px rgba(255,244,214,.06);pointer-events:none}
+.menu__badge{position:absolute;top:-15px;left:50%;translate:-50% 0;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;background:var(--ottone);color:var(--notte);font:500 12px/1 Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.menu__badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--notte)}
+.menu__badge[hidden]{display:none}
+.menu__nome{font-family:Federo,serif;font-weight:400;font-size:clamp(34px,3.4vw,44px);line-height:1.05}
+.menu__ora{margin-top:8px;font:500 13px Jost,sans-serif;letter-spacing:.12em;color:var(--ottone)}
+.menu__piatti{list-style:none;margin:28px 0 32px;text-align:left;flex:1}
+.menu__piatto{display:flex;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px solid rgba(247,242,233,.1)}
+.menu__pn{min-width:0;font-size:16px;color:var(--crema)}
+.menu__dots{flex:1;min-width:14px;border-bottom:1.5px dotted rgba(184,149,90,.5);transform:translateY(-5px)}
+.menu__pp{font-family:Kaushan,cursive;font-size:19px;color:var(--ottone);white-space:nowrap}
+.menu__apri{align-self:center;min-height:48px}
+.menu__note{margin-top:28px;text-align:center;font-size:14px;color:rgba(247,242,233,.75)}
+.menu__qr{display:flex;align-items:center;justify-content:center;gap:14px;margin:22px auto 0;max-width:46ch;color:rgba(247,242,233,.85);text-align:left}
+.menu__qrico{width:34px;height:34px;flex:none;color:var(--ottone)}
+
+@media (min-width:768px){
+  .menu__cards{grid-template-columns:1fr 1fr;max-width:1040px;margin-inline:auto}
+}
+@media (min-width:900px){
+  .anime__lista{grid-template-columns:repeat(3,1fr);gap:clamp(32px,4vw,64px)}
+  .anime__oblo{width:min(100%,340px)}
+  .piatti__in{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+  .piatti__oblo{width:min(40vw,520px)}
+}
+@media (max-width:899.98px){
+  .anime__inc--pala{width:62%;right:-12%}
+  .anime__inc--cuoppo{width:52%;right:-10%}
+  .piatti__media{display:none}
+  .piatti__voce{grid-template-columns:64px minmax(0,1fr);column-gap:16px;padding:18px 0;align-items:start}
+  .piatti__num{display:none}
+  .piatti__min{display:block;grid-row:span 2;width:64px;height:64px;border-radius:50%;padding:3px;box-shadow:0 0 0 1px rgba(19,36,58,.45)}
+  .piatti__min img{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1.5px var(--ottone)}
+  .piatti__min--vuota{box-shadow:0 0 0 1px rgba(19,36,58,.45),inset 0 0 0 4.5px var(--beige),inset 0 0 0 6px var(--ottone)}
+  .piatti__min--vuota img{object-fit:contain;padding:9px;filter:brightness(0);opacity:.75;box-shadow:none}
+  .piatti__testa{gap:8px}
+  .piatti__prezzo{font-size:20px}
+  .piatti__desc{font-size:15px;margin-top:4px}
+}
