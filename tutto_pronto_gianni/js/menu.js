@@ -6,6 +6,7 @@ if (!lista || !TP.menu) return;
 const M = TP.menu, esc = TP.esc, body = document.body;
 const t = (k, v, fb) => TP.i18n ? TP.i18n.t(k, v, fb) : fb;
 const pasto = () => TP.orari ? TP.orari.pasto() : 'pranzo';
+const onda = s => `<span class="mp__sr">${esc(s)}</span><span class="mp__onda" aria-hidden="true">${[...s].map((c, i) => c === ' ' ? ' ' : `<span style="--y:${(Math.sin(i * 1.15) * .075).toFixed(3)}em;--r:${(Math.sin(i * 1.15 + 1.4) * 3.6).toFixed(2)}deg">${esc(c)}</span>`).join('')}</span>`;
 const pronto = () => (window.TP && TP.anim && TP.anim.ready) || Promise.resolve();
 
 const tabs = $$('.mp__tab'), titolo = $('.mp__titolo'), ora = $('.mp__ora'), fonte = $('.mp__fonte'), stato = $('#mp-stato');
@@ -76,7 +77,7 @@ function render() {
   g.forEach((c, s) => {
     const n = esc(t('cat.' + s, 0, c.nome)), tutta = rows.filter(r => r.slug === s).every(r => r.asporto === 'si');
     const ic = ICO[s];
-    html += `<section class="mp__cat carta" id="${esc(s)}" aria-labelledby="ct-${esc(s)}"><div class="mp__cat-h"><h2 class="mp__cat-t" id="ct-${esc(s)}">${n}</h2>${ic ? `<img class="mp__cat-ico" src="img/incisioni/${ic[0]}.webp" width="${ic[1]}" height="${ic[2]}" alt="" loading="lazy">` : ''}${tutta ? `<span class="mp__badge mp__badge--cat">${esc(t('mp.anche_asporto', 0, 'Anche da asporto'))}</span>` : ''}</div>`
+    html += `<section class="mp__cat carta" id="${esc(s)}" aria-labelledby="ct-${esc(s)}"><div class="mp__cat-h"><h2 class="mp__cat-t" id="ct-${esc(s)}">${onda(t('cat.' + s, 0, c.nome))}</h2>${ic ? `<img class="mp__cat-ico" src="img/incisioni/${ic[0]}.webp" width="${ic[1]}" height="${ic[2]}" alt="" loading="lazy">` : ''}${tutta ? `<span class="mp__badge mp__badge--cat">${esc(t('mp.anche_asporto', 0, 'Anche da asporto'))}</span>` : ''}</div>`
       + '<div class="coast mp__coast" aria-hidden="true"><span></span><svg viewBox="0 0 40 10"><path d="M0 5 Q5 0 10 5 T20 5 T30 5 T40 5"/></svg><span></span></div>'
       + `<ul class="mp__piatti">${c.voci.map((r, i) => piatto(r, !tutta, i)).join('')}</ul></section>`;
     nav += `<li><a href="#${esc(s)}">${n}</a></li>`;

@@ -55,7 +55,7 @@ const suLargo = () => { if (largo.matches && aperto()) toggleMenu(false, false);
 largo.addEventListener ? largo.addEventListener('change', suLargo) : largo.addListener(suLargo);
 
 const G = window.gsap && window.ScrollTrigger ? window.gsap : null;
-const NOTTE = '#13243A';
+const NOTTE = '#14204A';
 const mtxt = $('.manifesto__txt');
 const parole = () => { mtxt.innerHTML = mtxt.textContent.trim().split(/\s+/).map(w => `<span class="w">${w.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`)}</span>`).join(' '); return $$('.w', mtxt); };
 let man = null;
@@ -65,10 +65,11 @@ const manifesto = () => {
   const w = parole();
   if (RM) { G.set(w, { opacity: 1 }); return; }
   man = G.timeline({ onUpdate: pianifica, scrollTrigger: { trigger: '.manifesto', start: 'top top', end: 'bottom bottom', scrub: .6 } })
-    .fromTo('.manifesto', { backgroundColor: NOTTE }, { backgroundColor: '#1B3150', duration: .4, ease: 'none' }, 0)
+    .fromTo('.manifesto', { backgroundColor: NOTTE }, { backgroundColor: '#1D2C62', duration: .4, ease: 'none' }, 0)
     .fromTo('.manifesto__spot', { opacity: 0 }, { opacity: 1, duration: .1, ease: 'none' }, .04)
     .fromTo('.manifesto__spot', { scale: .3, xPercent: -60 }, { scale: 2.6, xPercent: 0, duration: .36, ease: 'power1.inOut' }, .04)
     .fromTo(w, { opacity: .15 }, { opacity: 1, duration: .06, stagger: .4 / w.length, ease: 'none' }, .14)
+    .fromTo('.manifesto__firma', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .1, ease: 'none' }, .6)
     .to('.manifesto__spot', { opacity: .55, duration: .2, ease: 'none' }, .6)
     .set({}, {}, 1);
 };
