@@ -116,8 +116,10 @@ let clock0=0;
 const update=time=>{
   const KK=mob()?KM:K,i=Math.min(3,Math.floor(P.cam)),f=ease(P.cam-i);
   v1.fromArray(KK[i][0]).lerp(v2.fromArray(KK[i+1][0]),f);tg.fromArray(KK[i][1]).lerp(v2.fromArray(KK[i+1][1]),f);
-  if(P.orbit>0){const a=P.orbit*.9,r=Math.hypot(v1.x,v1.z),a0=Math.atan2(v1.z,v1.x);v1.x=Math.cos(a0+a)*r;v1.z=Math.sin(a0+a)*r}
-  v1.y+=Math.sin(time*.4)*.04;cam.position.copy(v1);cam.lookAt(tg);
+  const ia=done?(performance.now()-idle0)/1000*.05:0;
+  if(P.orbit>0||done){const a=P.orbit*.9+ia,r=Math.hypot(v1.x,v1.z),a0=Math.atan2(v1.z,v1.x);v1.x=Math.cos(a0+a)*r;v1.z=Math.sin(a0+a)*r}
+  sx+=(mx-sx)*.05;sy+=(my-sy)*.05;v1.x+=sx*.8;v1.y+=Math.sin(time*.4)*.04-sy*.5;cam.position.copy(v1);cam.lookAt(tg);
+  if(st)st.textContent=step();
   tiles.forEach((m,k)=>{const t=cl(P.tiles-k);const e=ease(t);m.position.lerpVectors(m.userData.a,m.userData.b,e);m.position.y+=Math.sin(Math.PI*t)*1.3;m.rotation.x=Math.sin(Math.PI*t)*.9;m.rotation.z=(1-e)*0+Math.sin(Math.PI*t)*.3});
   grid.material.opacity=.55*(1-cl(P.tiles/36));
   const pv=1-cl((P.tiles-35.2)*1.5);palM.visible=pv>.01;palM.scale.set(pv,pv,pv);
@@ -134,14 +136,19 @@ const update=time=>{
   if(mC){const m=Math.round((1-P.clock)*48*4)*15,h=Math.floor(m/60);mC.textContent=String(h).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
 };
 const pLm=red.clone();
-const chs=[...pin.querySelectorAll('.ch')],rail=[...pin.querySelectorAll('.rail li')],bar=pin.querySelector('.st-bar i');
-let cur=0;const setCh=n=>{if(n===cur)return;cur=n;chs.forEach((c,k)=>c.classList.toggle('on',k===n));rail.forEach((c,k)=>c.classList.toggle('on',k===n))};
-const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:story,start:'top top',end:()=>'+='+innerHeight*(mob()?6:7),pin:pin,scrub:1,anticipatePin:1,invalidateOnRefresh:true,
-  onUpdate:s=>{const t=tl.time();setCh(t<.85?0:t<2.95?1:t<6.05?2:t<8.05?3:4);if(bar)bar.style.transform=`scaleX(${s.progress})`}}});
+const tl=gsap.timeline({paused:true,defaults:{ease:'none'},onComplete:()=>{idle0=performance.now();done=true;if(rb)rb.hidden=false}});
 tl.to(P,{cam:1,duration:1,ease:'power1.inOut'},0).to(P,{tiles:36,duration:2.1},.85).to(P,{cam:2,duration:1,ease:'power1.inOut'},2.8)
   .to(P,{build:NP,duration:2.3},3.05).to(P,{bolts:NB,duration:.75},5.25).to(P,{cam:3,duration:.8,ease:'power1.inOut'},6.0)
   .to(P,{fault:1,duration:.3},6.35).to(P,{clock:1,duration:1.2},6.55).to(P,{fix:1,duration:.3},7.6)
   .to(P,{cam:4,duration:1,ease:'power1.inOut'},8.0).to(P,{final:1,duration:1.3},8.2).to(P,{orbit:1,duration:1.6},8.4);
+tl.timeScale(.85);
+let done=false,idle0=0,mx=0,my=0,sx=0,sy=0;
+const rb=document.getElementById('rebuild');
+if(rb)rb.addEventListener('click',()=>{done=false;rb.hidden=true;Object.keys(P).forEach(k=>P[k]=0);tl.restart()});
+if(matchMedia('(pointer:fine)').matches)pin.addEventListener('pointermove',e=>{const r=pin.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5});
+const st=document.getElementById('st-step');
+const step=()=>{const t=tl.time();return t<.85?'Il cantiere è pronto':t<3?'Posa del pavimento':t<6?'Montaggio delle macchine':t<8?'Intervento entro 48 ore':'Centro operativo'};
+setTimeout(()=>tl.play(),700);
 let vis=true;new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(pin);
 const t0=performance.now();
 const loop=()=>{requestAnimationFrame(loop);if(!vis||document.hidden)return;const t=(performance.now()-t0)/1000;update(t);renderer.render(scene,cam)};

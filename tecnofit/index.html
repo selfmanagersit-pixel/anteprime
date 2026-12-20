@@ -24,21 +24,23 @@
   <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu"><span></span><span></span></button>
 </header>
 <main>
-<section class="story" id="story" aria-label="Dal pavimento all'ultima vite">
+<section class="story hero3d" id="story" aria-labelledby="h1">
 <div class="st-pin">
-  <div class="st-fallback" aria-hidden="true"><img src="assets/img/9.jpg" srcset="assets/img/m/9.jpg 800w, assets/img/9.jpg 1400w" sizes="(max-width: 900px) 100vw, 50vw" alt=""></div>
-  <div class="ch ch0 on" data-c="0">
+  <div class="st-fallback" aria-hidden="true"><img src="assets/img/n/1.jpg" srcset="assets/img/n/m/1.jpg 800w, assets/img/n/1.jpg 1400w" sizes="(max-width: 900px) 100vw, 50vw" alt=""></div>
+  <div class="ch ch0 on">
     <h1 id="h1"><span class="ln"><span>Ferma oggi.</span></span><span class="ln"><span>Interveniamo</span></span><span class="ln"><span>in 48 ore.</span></span></h1>
     <p class="lead">Assistenza tecnica e allestimento per palestre, centri benessere e studi. In Puglia entro 48 ore, in tutta Italia su trasferta.</p>
-    <div class="row"><a class="btn cut" href="#contatti"><svg><use href="#wa"/></svg><span>Scrivi su WhatsApp</span></a><span class="hint">Scorri: montiamo una palestra</span></div>
+    <div class="row"><a class="btn cut" href="#contatti"><svg><use href="#wa"/></svg><span>Scrivi su WhatsApp</span></a><a class="lnk" href="#fasi">Come lavoriamo <svg><use href="#ar"/></svg></a></div>
   </div>
-  <div class="ch ch1" data-c="1"><p class="meter"><b id="m-tiles">0</b><span>m² di gomma posati</span></p><h2>Prima il pavimento.</h2><p>Piastrelle antitrauma posate su sale pesi, aree funzionali, box e capannoni. Proteggono il fondo, attutiscono i colpi, riducono il rumore.</p></div>
-  <div class="ch ch2" data-c="2"><p class="meter"><b id="m-bolts">0</b><span>bulloni serrati</span></p><h2>Poi ogni macchina, montata a regola d'arte.</h2><p>Rack, isotoniche, cardio: montiamo, regoliamo e collaudiamo. Allestimento chiavi in mano, armadietti compresi.</p></div>
-  <div class="ch ch3" data-c="3"><p class="meter clock"><b id="m-clock">48:00</b><span>ore all'intervento</span></p><h2>Se si ferma, in 48 ore riparte.</h2><p>Tapis roulant, bike, ellittiche, isotoniche, rack. In Puglia, dalla tua segnalazione al tecnico sul posto passano al massimo 48 ore. Fuori regione arriviamo su trasferta.</p></div>
-  <div class="ch ch4" data-c="4"><h2>Il tuo centro, sempre in funzione.</h2><p>Contratti di assistenza personalizzati: controlli programmati, priorità negli interventi, ricambi gestiti da noi.</p><div class="row"><a class="btn cut" href="#contatti"><svg><use href="#wa"/></svg><span>Chiedi il tuo contratto</span></a><a class="lnk" href="servizi.html">Tutti i servizi <svg><use href="#ar"/></svg></a></div></div>
-  <ol class="rail" aria-hidden="true"><li class="on">Inizio</li><li>Pavimento</li><li>Montaggio</li><li>Assistenza</li><li>Contratto</li></ol>
-  <div class="st-bar" aria-hidden="true"><i></i></div>
+  <div class="st-status" aria-hidden="true"><p id="st-step">Il cantiere è pronto</p><p><b id="m-tiles">0</b> m² posati <i></i> <b id="m-bolts">0</b> bulloni <i></i> <b id="m-clock">48:00</b> all'intervento</p><button type="button" id="rebuild" hidden>Rimonta la palestra</button></div>
 </div>
+</section>
+<section class="fasi" id="fasi" aria-labelledby="h-fasi">
+  <h2 id="h-fasi">Dal pavimento all'ultima vite.</h2>
+  <article class="fase"><figure class="cut"><video data-src="assets/video/floor.mp4" poster="assets/video/floor.jpg" muted loop playsinline preload="none" aria-label="Posa di piastrelle in gomma"></video></figure><div><h3>Prima il pavimento.</h3><p>Piastrelle antitrauma posate su sale pesi, aree funzionali, box e capannoni. Proteggono il fondo, attutiscono i colpi, riducono il rumore.</p><a class="lnk" href="servizi.html#s1">Pavimenti in gomma <svg><use href="#ar"/></svg></a></div></article>
+  <article class="fase rev"><figure class="cut"><video data-src="assets/video/green.mp4" poster="assets/video/green.jpg" muted loop playsinline preload="none" aria-label="Macchine Diamond appena montate in una palestra"></video></figure><div><h3>Poi ogni macchina, montata a regola d'arte.</h3><p>Rack, isotoniche, cardio: montiamo, regoliamo e collaudiamo. Allestimento chiavi in mano, armadietti compresi.</p><a class="lnk" href="servizi.html#s0">Allestimento chiavi in mano <svg><use href="#ar"/></svg></a></div></article>
+  <article class="fase"><figure class="cut"><img src="assets/img/n/18.jpg" srcset="assets/img/n/m/18.jpg 800w, assets/img/n/18.jpg 1400w" sizes="(max-width: 900px) 100vw, 45vw" alt="Tapis roulant in una sala pesi" loading="lazy"><b class="big48">48<span>ore</span></b></figure><div><h3>Se si ferma, in 48 ore riparte.</h3><p>Tapis roulant, bike, ellittiche, isotoniche, rack. In Puglia, dalla tua segnalazione al tecnico sul posto passano al massimo 48 ore. Fuori regione arriviamo su trasferta.</p><a class="lnk" href="#contatti">Segnala un guasto <svg><use href="#ar"/></svg></a></div></article>
+  <article class="fase rev"><figure class="cut"><video data-src="assets/video/tour.mp4" poster="assets/video/tour.jpg" muted loop playsinline preload="none" aria-label="Palestra completata con macchine Diamond"></video></figure><div><h3>Il tuo centro, sempre in funzione.</h3><p>Contratti di assistenza personalizzati: controlli programmati, priorità negli interventi, ricambi gestiti da noi.</p><a class="btn cut" href="#contatti"><svg><use href="#wa"/></svg><span>Chiedi il tuo contratto</span></a></div></article>
 </section>
 <section class="acc" aria-labelledby="h-acc">
   <div class="acc-head"><h2 id="h-acc">Tutto quello che serve al tuo centro.</h2><p class="trust"><b>Tecnico di zona ufficiale Diamond</b><span>5,0 su Google</span></p></div>
@@ -48,7 +50,7 @@
     <li><a href="servizi.html#s2"><img src="https://images.unsplash.com/photo-1781274326569-7120016a6c7e?w=1400&amp;q=72&amp;auto=format&amp;fit=crop" alt="Spogliatoio con armadietti e panche" loading="lazy"><div><b>Armadietti e spogliatoi</b><span>Armadietti, panche e arredi su misura per il tuo centro.</span></div></a></li>
     <li><a href="servizi.html#s3"><img src="assets/img/14.jpg" srcset="assets/img/m/14.jpg 800w, assets/img/14.jpg 1400w" sizes="(max-width: 900px) 100vw, 50vw" alt="Macchina Diamond montata" loading="lazy"><div><b>Montaggio attrezzature</b><span>Macchine nuove o trasferite, regolate e collaudate.</span></div></a></li>
     <li><a href="servizi.html#s4"><img src="assets/img/1.jpg" srcset="assets/img/m/1.jpg 800w, assets/img/1.jpg 1400w" sizes="(max-width: 900px) 100vw, 50vw" alt="Tapis roulant" loading="lazy"><div><b>Assistenza entro 48 ore</b><span>In Puglia entro 48 ore, in tutta Italia su trasferta.</span></div></a></li>
-    <li class="spa"><a href="servizi.html#spa"><div><b>Centri benessere e SPA</b><span>Installazione e assistenza per le aree wellness.</span></div></a></li>
+    <li><a href="servizi.html#spa"><img src="assets/img/n/9.jpg" srcset="assets/img/n/m/9.jpg 800w, assets/img/n/9.jpg 1400w" sizes="(max-width: 900px) 100vw, 50vw" alt="Vasca idromassaggio in un centro benessere" loading="lazy"><div><b>Centri benessere e SPA</b><span>Installazione e assistenza per le aree wellness.</span></div></a></li>
   </ul>
 </section>
 <section class="sect" aria-labelledby="h-set"><div class="sect-pin">
@@ -56,7 +58,7 @@
   <div class="track">
     <a class="panel" href="settori.html#palestre"><img src="assets/img/12.jpg" srcset="assets/img/m/12.jpg 800w, assets/img/12.jpg 1400w" sizes="(max-width: 900px) 100vw, 50vw" alt="Palestra con macchine isotoniche" loading="lazy"><div><h3>Palestre</h3><p>Sale piene, macchine sempre pronte.</p></div></a>
     <a class="panel" href="settori.html#home-gym"><img src="assets/img/20.jpg" srcset="assets/img/m/20.jpg 800w, assets/img/20.jpg 1400w" sizes="(max-width: 900px) 100vw, 50vw" alt="Home gym con rack multifunzione" loading="lazy"><div><h3>Home gym</h3><p>La palestra di casa, montata bene.</p></div></a>
-    <a class="panel solid" href="settori.html#spa"><div><h3>Centri benessere e SPA</h3><p>Un'area wellness sempre efficiente.</p></div></a>
+    <a class="panel" href="settori.html#spa"><img src="assets/img/n/9.jpg" srcset="assets/img/n/m/9.jpg 800w, assets/img/n/9.jpg 1400w" sizes="(max-width: 900px) 100vw, 50vw" alt="Vasca idromassaggio in un centro benessere" loading="lazy"><div><h3>Centri benessere e SPA</h3><p>Un'area wellness sempre efficiente.</p></div></a>
     <a class="panel" href="settori.html#studi-medici"><img src="assets/img/18.jpg" srcset="assets/img/m/18.jpg 800w, assets/img/18.jpg 1400w" sizes="(max-width: 900px) 100vw, 50vw" alt="Macchina per la riabilitazione" loading="lazy"><div><h3>Studi medici privati</h3><p>Attrezzature affidabili per chi cura.</p></div></a>
     <a class="panel" href="settori.html#personal"><img src="assets/img/8.jpg" srcset="assets/img/m/8.jpg 800w, assets/img/8.jpg 1400w" sizes="(max-width: 900px) 100vw, 50vw" alt="Functional trainer in uno studio" loading="lazy"><div><h3>Studi di personal training</h3><p>Spazi piccoli, attrezzatura scelta.</p></div></a>
   </div>
