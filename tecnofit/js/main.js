@@ -11,14 +11,16 @@ $$('.chips button').forEach(b=>b.addEventListener('click',()=>{
 const lb=$('#lb');
 if(lb&&g){let cur=0;const li=$('img',lb),cap=$('p',lb),vis=()=>$$('.tile',g).filter(t=>!t.classList.contains('out'));
   const show=(i,d=0)=>{const v=vis();cur=(i+v.length)%v.length;const im=$('img',v[cur]);li.src=im.src;li.alt=im.alt;cap.innerHTML=`<b>${cur+1} / ${v.length}</b> ${im.alt}`;if(d&&li.animate)li.animate([{opacity:0,transform:`translateX(${d*40}px)`},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.16,1,.3,1)'})};
-  const open=t=>{show(vis().indexOf(t));lb.showModal()};
+  const open=t=>{show(vis().indexOf(t));lb.showModal();document.body.style.overflow='hidden'};
   g.addEventListener('click',e=>{const t=e.target.closest('.tile');t&&open(t)});
   g.addEventListener('keydown',e=>{const t=e.target.closest('.tile');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(t)}});
   $('.lb-p',lb).addEventListener('click',()=>show(cur-1,-1));$('.lb-n',lb).addEventListener('click',()=>show(cur+1,1));
   lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();show(cur-1,-1)}if(e.key==='ArrowRight'){e.preventDefault();show(cur+1,1)}});
-  let x0=null,y0=0;lb.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
-  lb.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))dx<0?show(cur+1,1):show(cur-1,-1);x0=null},{passive:true});
-  $('.lb-x',lb).addEventListener('click',()=>lb.close());lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});}
+  let acc=0,lock=0;addEventListener('wheel',e=>{if(!lb.open)return;e.preventDefault();const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;const n=performance.now();if(n<lock)return;acc+=d;if(Math.abs(acc)>40){acc>0?show(cur+1,1):show(cur-1,-1);acc=0;lock=n+450}},{passive:false});
+  let x0=null,y0=0;document.addEventListener('touchstart',e=>{if(!lb.open)return;x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+  document.addEventListener('touchend',e=>{if(!lb.open||x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))dx<0?show(cur+1,1):show(cur-1,-1);x0=null},{passive:true});
+  lb.addEventListener('close',()=>{document.body.style.overflow=''});
+    $('.lb-x',lb).addEventListener('click',()=>lb.close());lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});}
 const msg=$('#msg');
 if(msg){const st={m:'Tapis roulant',p:'Non si accende'},city=$('#city'),send=$('#send');
   const draw=()=>{const t=`Ciao Antonio, ho bisogno di assistenza.\nMacchina: ${st.m}\nRichiesta: ${st.p}\nZona: ${city.value.trim()||'da indicare'}\nTi mando una foto qui sotto.`;msg.textContent=t;send.href='https://wa.me/393760809432?text='+encodeURIComponent(t)};
