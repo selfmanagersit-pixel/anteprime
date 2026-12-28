@@ -147,7 +147,7 @@ const rb=document.getElementById('rebuild');
 if(rb)rb.addEventListener('click',()=>{done=false;rb.hidden=true;Object.keys(P).forEach(k=>P[k]=0);tl.restart()});
 if(matchMedia('(pointer:fine)').matches)pin.addEventListener('pointermove',e=>{const r=pin.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5});
 const st=document.getElementById('st-step');
-const step=()=>{const t=tl.time();return t<.85?'Il cantiere è pronto':t<3?'Posa del pavimento':t<6?'Montaggio delle macchine':t<8?'Intervento entro 48 ore':'Centro operativo'};
+const SL=document.documentElement.lang==='en'?['The site is ready','Laying the floor','Assembling the machines','On site within 48 hours','Centre up and running']:['Il cantiere è pronto','Posa del pavimento','Montaggio delle macchine','Intervento entro 48 ore','Centro operativo'];const step=()=>{const t=tl.time();return SL[t<.85?0:t<3?1:t<6?2:t<8?3:4]};
 setTimeout(()=>tl.play(),700);
 let vis=true;new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(pin);
 const t0=performance.now();
