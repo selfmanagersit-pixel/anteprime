@@ -314,3 +314,4 @@ body.o:not(.home) .hd{background:rgba(14,15,17,.96)}
   .lb p b{margin:0 0 2px}
 }
 @media (max-width:900px){.lb[open]{margin:auto;inset:calc(76px + env(safe-area-inset-top)) 0 calc(96px + env(safe-area-inset-bottom)) 0}.lb img{max-height:calc(100svh - 190px)}}
+body.o .hero3d{color:var(--ink)}body.o .hero3d .lead{color:var(--mut)}
