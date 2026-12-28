@@ -40,7 +40,7 @@ mm.add('(prefers-reduced-motion: no-preference)',()=>{
   $$('.hero-media,.ph-media').forEach(m=>tl.from(m,{clipPath:'polygon(0 100%,100% 100%,100% 100%,0 100%)',duration:1.4,ease:'expo.inOut'},.1));
   if($('.hero'))gsap.to('.hero-media video',{yPercent:8,scale:1.06,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
   const c=$('.count');if(c){const o={v:0};c.textContent='0';ScrollTrigger.create({trigger:'.band',start:'top 80%',once:true,onEnter:()=>gsap.to(o,{v:48,duration:1.6,ease:'expo.out',onUpdate:()=>c.textContent=Math.round(o.v)})});gsap.from('.band-t',{x:40,autoAlpha:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:'.band',start:'top 70%'}})}
-  $$('main h2').filter(h=>!h.closest('.story,.k')).forEach(h=>gsap.from(h,{y:40,autoAlpha:0,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 88%'}}));
+  $$('main h2').filter(h=>!h.closest('.story,.k')&&!h.matches('.l,.xl')).forEach(h=>gsap.from(h,{y:40,autoAlpha:0,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 88%'}}));
   ScrollTrigger.batch('.tile',{start:'top 92%',onEnter:b=>gsap.from(b,{clipPath:'polygon(0 0,100% 0,100% 0,0 0)',duration:1,ease:'expo.inOut',stagger:.06,clearProps:'clipPath'})});
   $$('.srow figure').forEach(f=>{gsap.from(f,{clipPath:'polygon(0 0,100% 0,100% 0,0 0)',duration:1.3,ease:'expo.inOut',scrollTrigger:{trigger:f,start:'top 80%'}});gsap.fromTo($('img',f),{yPercent:-6},{yPercent:0,ease:'none',scrollTrigger:{trigger:f,start:'top bottom',end:'bottom top',scrub:true}})});
   gsap.utils.toArray('.par-logos,.brands article,.contr li,.vals li,.contacts dl>div,.dia-ph img').forEach(el=>gsap.from(el,{y:40,autoAlpha:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 90%'}}));
