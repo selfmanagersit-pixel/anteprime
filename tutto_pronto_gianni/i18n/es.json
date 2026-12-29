@@ -210,7 +210,9 @@
     "ordina_piatto": "Pedir para llevar",
     "dettaglio": "Detalle del plato",
     "apri_piatto": "Ver detalle",
-    "wa_piatto": "Hola Gianni, quisiera pedir para llevar: {p}"
+    "wa_piatto": "Hola Gianni, quisiera pedir para llevar: {p}",
+    "prezzo_var": "precio variable",
+    "coperto": "Cubierto {p}"
   },
   "cat": {
     "antipasti": "Entrantes",
@@ -220,7 +222,15 @@
     "pizze": "Pizzas",
     "friggitoria": "Fritos",
     "dolci": "Postres",
-    "bevande": "Bebidas"
+    "bevande": "Bebidas",
+    "antipasti-freddi": "Entrantes fríos",
+    "antipasti-caldi": "Entrantes calientes",
+    "primi-piatti": "Primeros platos",
+    "le-nostre-fritture": "Nuestras frituras",
+    "secondi-piatti": "Segundos platos",
+    "sfizi-e-contorni": "Picoteo y guarniciones",
+    "insalatone": "Ensaladas grandes",
+    "dolci-e-digestivi": "Postres y digestivos"
   },
   "al": {
     "1": "Cereales con gluten",
@@ -257,5 +267,8 @@
     "12": "sulfitos",
     "13": "altramuces",
     "14": "moluscos"
+  },
+  "notecat": {
+    "le-nostre-fritture": "Las frituras no se pueden modificar."
   }
 }

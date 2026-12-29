@@ -5,7 +5,7 @@ const FOGLI = {
   cena: ''
 };
 const LOCALE = { pranzo: 'data/menu-pranzo.csv', cena: 'data/menu-cena.csv' };
-const ORDINE = ['antipasti', 'crudi', 'primi', 'secondi', 'pizze', 'friggitoria', 'dolci', 'bevande'];
+const ORDINE = ['antipasti-freddi', 'antipasti-caldi', 'primi-piatti', 'le-nostre-fritture', 'secondi-piatti', 'sfizi-e-contorni', 'pizze', 'insalatone', 'dolci-e-digestivi', 'bevande'];
 const OBBLIGO = ['categoria', 'nome_it', 'prezzo'];
 const SI = /^(si|sì|s|yes|y|x|1|true|vero)$/i;
 const TIMEOUT = 4000;
@@ -77,7 +77,7 @@ async function fetchCSV(tipo) {
         if (!s || !s.csv) throw e;
         rows = valide(s.csv); fonte = 'copia'; copia = new Date(s.t);
       }
-    } else { rows = valide(await scarica(LOCALE[tipo])); fonte = 'esempio'; }
+    } else { rows = valide(await scarica(LOCALE[tipo])); fonte = 'locale'; }
     const out = ordina(rows).filter(r => r.disponibile === 'si');
     out.fonte = fonte;
     out.esempio = fonte === 'esempio';
@@ -91,7 +91,7 @@ const testo = (it, campo, lang) => ((it && it[`${campo}_${lang || (TP.i18n && TP
 const fmt = {};
 const prezzo = (n, lang) => {
   const v = typeof n === 'number' ? n : parseFloat(String(n ?? '').replace(/[€\s]/g, '').replace(',', '.'));
-  if (!isFinite(v)) return String(n ?? '').trim();
+  if (!isFinite(v)) { const r = String(n ?? '').trim(); return /^variabil/i.test(r) && TP.i18n ? TP.i18n.t('mp.prezzo_var', 0, r) : r; }
   const l = lang || (TP.i18n && TP.i18n.lang) || 'it';
   try { return (fmt[l] ||= new Intl.NumberFormat(l, { style: 'currency', currency: 'EUR' })).format(v); }
   catch (e) { return '€ ' + v.toFixed(2).replace('.', ','); }

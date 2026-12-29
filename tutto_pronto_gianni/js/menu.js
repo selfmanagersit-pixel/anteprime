@@ -6,7 +6,7 @@ if (!lista || !TP.menu) return;
 const M = TP.menu, esc = TP.esc, body = document.body;
 const t = (k, v, fb) => TP.i18n ? TP.i18n.t(k, v, fb) : fb;
 const pasto = () => TP.orari ? TP.orari.pasto() : 'pranzo';
-const onda = s => `<span class="mp__sr">${esc(s)}</span><span class="mp__onda" aria-hidden="true">${[...s].map((c, i) => c === ' ' ? ' ' : `<span style="--y:${(Math.sin(i * 1.15) * .075).toFixed(3)}em;--r:${(Math.sin(i * 1.15 + 1.4) * 3.6).toFixed(2)}deg">${esc(c)}</span>`).join('')}</span>`;
+const onda = s => { let i = 0; return `<span class="mp__sr">${esc(s)}</span><span class="mp__onda" aria-hidden="true">${s.split(' ').map(w => `<span class="mp__w">${[...w].map(c => { const k = i++; return `<span style="--y:${(Math.sin(k * 1.15) * .075).toFixed(3)}em;--r:${(Math.sin(k * 1.15 + 1.4) * 3.6).toFixed(2)}deg">${esc(c)}</span>`; }).join('')}</span>`).join(' ')}</span>`; };
 const pronto = () => (window.TP && TP.anim && TP.anim.ready) || Promise.resolve();
 
 const tabs = $$('.mp__tab'), titolo = $('.mp__titolo'), ora = $('.mp__ora'), fonte = $('.mp__fonte'), stato = $('#mp-stato');
@@ -15,8 +15,17 @@ const q = new URLSearchParams(location.search).get('m');
 let tipo = q === 'pranzo' || q === 'cena' ? q : pasto(), rows = null, errore = false, soloAsp = false;
 const aperti = new Set();
 
+const COPERTO = 2;
+function tema() {
+  const h = document.documentElement;
+  h.dataset.pasto = tipo;
+  $$('link[data-tema]').forEach(l => l.media = l.dataset.tema === tipo ? 'all' : 'not all');
+  const mc = $('meta[name="theme-color"]');
+  if (mc) mc.content = tipo === 'cena' ? '#B8955A' : '#172839';
+}
 function intesta() {
   body.dataset.m = tipo;
+  tema();
   tabs.forEach(b => { const on = b.dataset.m === tipo; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
   lista.setAttribute('aria-labelledby', 'tab-' + tipo);
   titolo.dataset.i18n = 'mp.titolo_' + tipo;
@@ -36,7 +45,7 @@ function nota() {
 }
 
 const nomeAl = n => t('als.' + n, 0, t('al.' + n, 0, String(n)));
-const ICO = { crudi: ['polpo', 318, 420], pizze: ['pala', 720, 388], friggitoria: ['cuoppo', 720, 457] }, FARO = ['faro-piccolo', 139, 200];
+const ICO = { 'antipasti-freddi': ['polpo', 318, 420], pizze: ['pala', 720, 388], 'le-nostre-fritture': ['cuoppo', 720, 457] }, FARO = ['faro-piccolo', 139, 200];
 const ROM = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
 const chips = al => al.map(n => `<li class="mp__ch">${esc(nomeAl(n))}</li>`).join('');
 let cur = [];
@@ -79,10 +88,11 @@ function render() {
     const ic = ICO[s];
     html += `<section class="mp__cat carta" id="${esc(s)}" aria-labelledby="ct-${esc(s)}"><div class="mp__cat-h"><h2 class="mp__cat-t" id="ct-${esc(s)}">${onda(t('cat.' + s, 0, c.nome))}</h2>${ic ? `<img class="mp__cat-ico" src="img/incisioni/${ic[0]}.webp" width="${ic[1]}" height="${ic[2]}" alt="" loading="lazy">` : ''}${tutta ? `<span class="mp__badge mp__badge--cat">${esc(t('mp.anche_asporto', 0, 'Anche da asporto'))}</span>` : ''}</div>`
       + '<div class="coast mp__coast" aria-hidden="true"><span></span><svg viewBox="0 0 40 10"><path d="M0 5 Q5 0 10 5 T20 5 T30 5 T40 5"/></svg><span></span></div>'
-      + `<ul class="mp__piatti">${c.voci.map((r, i) => piatto(r, !tutta, i)).join('')}</ul></section>`;
+      + `<ul class="mp__piatti">${c.voci.map((r, i) => piatto(r, !tutta, i)).join('')}</ul>`
+      + ((nc => nc ? `<p class="mp__cat-nota">${esc(nc)}</p>` : '')(t('notecat.' + s, 0, ''))) + '</section>';
     nav += `<li><a href="#${esc(s)}">${n}</a></li>`;
   });
-  lista.innerHTML = html;
+  lista.innerHTML = html + `<p class="mp__coperto">${esc(t('mp.coperto', { p: M.prezzo(COPERTO) }, 'Coperto ' + M.prezzo(COPERTO)))}</p>`;
   intro(g);
   ul.innerHTML = nav + `<li class="mp__cats-leg"><a href="#mp-leg-t">${esc(t('mp.legenda', 0, 'Allergeni'))}</a></li>`;
   stato.textContent = t('mp.stato', { s: t('mp.' + tipo, 0, tipo), n: vis.length }, '');

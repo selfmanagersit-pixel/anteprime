@@ -2,11 +2,11 @@
 <html lang="it" data-i18n-title="meta.title_menu" data-i18n-desc="meta.desc_menu">
 <head>
 <meta charset="UTF-8">
-<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
 <title>Menù · Tutto Pronto da Gianni</title>
 <meta name="description" content="Il menù di pranzo e cena di Tutto Pronto da Gianni a Torre Canne, in 4 lingue.">
-<meta name="theme-color" content="#14204A">
+<meta name="theme-color" content="#B8955A">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tutto Pronto da Gianni">
 <meta property="og:title" content="Menù · Tutto Pronto da Gianni">
@@ -39,6 +39,9 @@
 <link rel="stylesheet" href="css/animations.css">
 <link rel="stylesheet" href="css/v2.css">
 <link rel="stylesheet" href="css/menu-v2.css">
+<link rel="stylesheet" href="css/tema-cena.css" data-tema="cena">
+<link rel="stylesheet" href="css/tema-pranzo.css" data-tema="pranzo" media="not all">
+<script>(()=>{let m=new URLSearchParams(location.search).get('m');if(m!=='pranzo'&&m!=='cena'){const p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Rome',hour:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);m=+p.hour<17?'pranzo':'cena'}document.documentElement.dataset.pasto=m;document.querySelectorAll('link[data-tema]').forEach(l=>l.media=l.dataset.tema===m?'all':'not all')})()</script>
 </head>
 <body class="mp">
 <a class="skip" href="#mp-lista" data-i18n="hd.salta">Vai al contenuto</a>

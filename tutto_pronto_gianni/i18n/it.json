@@ -210,7 +210,9 @@
     "ordina_piatto": "Ordina da asporto",
     "dettaglio": "Dettaglio del piatto",
     "apri_piatto": "Apri il dettaglio",
-    "wa_piatto": "Ciao Gianni, vorrei ordinare da asporto: {p}"
+    "wa_piatto": "Ciao Gianni, vorrei ordinare da asporto: {p}",
+    "prezzo_var": "prezzo variabile",
+    "coperto": "Coperto {p}"
   },
   "cat": {
     "antipasti": "Antipasti",
@@ -220,7 +222,15 @@
     "pizze": "Pizze",
     "friggitoria": "Friggitoria",
     "dolci": "Dolci",
-    "bevande": "Bevande"
+    "bevande": "Bevande",
+    "antipasti-freddi": "Antipasti freddi",
+    "antipasti-caldi": "Antipasti caldi",
+    "primi-piatti": "Primi piatti",
+    "le-nostre-fritture": "Le nostre fritture",
+    "secondi-piatti": "Secondi piatti",
+    "sfizi-e-contorni": "Sfizi e contorni",
+    "insalatone": "Insalatone",
+    "dolci-e-digestivi": "Dolci e digestivi"
   },
   "al": {
     "1": "Cereali contenenti glutine",
@@ -257,5 +267,8 @@
     "12": "solfiti",
     "13": "lupini",
     "14": "molluschi"
+  },
+  "notecat": {
+    "le-nostre-fritture": "Le fritture non sono modificabili."
   }
 }

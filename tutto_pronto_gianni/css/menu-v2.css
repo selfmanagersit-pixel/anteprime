@@ -101,3 +101,7 @@
 .mp__sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 .mp__tile b{font:800 15px/1.15 Bitter,Georgia,serif;text-transform:uppercase;letter-spacing:.09em}
+.mp__cat-nota{margin-top:16px;font:italic 400 15px/1.45 Outfit,sans-serif;color:var(--tx2)}
+.mp__coperto{margin-top:clamp(22px,3vw,32px);text-align:center;font:500 12px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--tx2)}
+.mp__cat-h:has(.mp__cat-ico) .mp__cat-t{padding-right:clamp(70px,14vw,110px)}
+.mp__onda .mp__w{white-space:nowrap;transform:none}

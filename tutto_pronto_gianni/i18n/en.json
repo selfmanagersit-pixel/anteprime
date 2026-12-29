@@ -210,7 +210,9 @@
     "ordina_piatto": "Order takeaway",
     "dettaglio": "Dish details",
     "apri_piatto": "Open details",
-    "wa_piatto": "Hi Gianni, I would like to order takeaway: {p}"
+    "wa_piatto": "Hi Gianni, I would like to order takeaway: {p}",
+    "prezzo_var": "market price",
+    "coperto": "Cover charge {p}"
   },
   "cat": {
     "antipasti": "Starters",
@@ -220,7 +222,15 @@
     "pizze": "Pizza",
     "friggitoria": "Fried",
     "dolci": "Desserts",
-    "bevande": "Drinks"
+    "bevande": "Drinks",
+    "antipasti-freddi": "Cold starters",
+    "antipasti-caldi": "Hot starters",
+    "primi-piatti": "First courses",
+    "le-nostre-fritture": "Our fried seafood",
+    "secondi-piatti": "Main courses",
+    "sfizi-e-contorni": "Bites and sides",
+    "insalatone": "Big salads",
+    "dolci-e-digestivi": "Desserts and digestifs"
   },
   "al": {
     "1": "Cereals containing gluten",
@@ -257,5 +267,8 @@
     "12": "sulphites",
     "13": "lupin",
     "14": "molluscs"
+  },
+  "notecat": {
+    "le-nostre-fritture": "Fried dishes cannot be modified."
   }
 }

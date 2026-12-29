@@ -210,7 +210,9 @@
     "ordina_piatto": "Commander à emporter",
     "dettaglio": "Détail du plat",
     "apri_piatto": "Voir le détail",
-    "wa_piatto": "Bonjour Gianni, je voudrais commander à emporter : {p}"
+    "wa_piatto": "Bonjour Gianni, je voudrais commander à emporter : {p}",
+    "prezzo_var": "prix variable",
+    "coperto": "Couvert {p}"
   },
   "cat": {
     "antipasti": "Entrées",
@@ -220,7 +222,15 @@
     "pizze": "Pizzas",
     "friggitoria": "Fritures",
     "dolci": "Desserts",
-    "bevande": "Boissons"
+    "bevande": "Boissons",
+    "antipasti-freddi": "Entrées froides",
+    "antipasti-caldi": "Entrées chaudes",
+    "primi-piatti": "Premiers plats",
+    "le-nostre-fritture": "Nos fritures",
+    "secondi-piatti": "Plats principaux",
+    "sfizi-e-contorni": "Petites envies et accompagnements",
+    "insalatone": "Grandes salades",
+    "dolci-e-digestivi": "Desserts et digestifs"
   },
   "al": {
     "1": "Céréales contenant du gluten",
@@ -257,5 +267,8 @@
     "12": "sulfites",
     "13": "lupin",
     "14": "mollusques"
+  },
+  "notecat": {
+    "le-nostre-fritture": "Les fritures ne peuvent pas être modifiées."
   }
 }
