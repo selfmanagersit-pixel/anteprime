@@ -49,7 +49,7 @@ gsap.registerPlugin(ScrollTrigger);
 const mm=gsap.matchMedia();
 mm.add('(prefers-reduced-motion: no-preference)',()=>{
   const tl=gsap.timeline({defaults:{ease:'expo.out',duration:1.2}});
-  tl.from('.ln>span',{yPercent:110,stagger:.09}).from('.hero-txt .lead,.row,.trust,.ph .lead',{y:24,autoAlpha:0,stagger:.08,duration:.9},'-=.8').from('.hd',{y:-30,autoAlpha:0,duration:.8,clearProps:'transform,opacity,visibility'},.2);
+  const ln=$$('.ln>span'),fx=$$('.hero-txt .lead,.row,.trust,.ph .lead');if(ln.length)tl.from(ln,{yPercent:110,stagger:.09});if(fx.length)tl.from(fx,{y:24,autoAlpha:0,stagger:.08,duration:.9},'-=.8');tl.from('.hd',{y:-30,autoAlpha:0,duration:.8,clearProps:'transform,opacity,visibility'},.2);
   $$('.hero-media,.ph-media').forEach(m=>tl.from(m,{clipPath:'polygon(0 100%,100% 100%,100% 100%,0 100%)',duration:1.4,ease:'expo.inOut'},.1));
   if($('.hero'))gsap.to('.hero-media video',{yPercent:8,scale:1.06,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
   const c=$('.count');if(c){const o={v:0};c.textContent='0';ScrollTrigger.create({trigger:'.band',start:'top 80%',once:true,onEnter:()=>gsap.to(o,{v:48,duration:1.6,ease:'expo.out',onUpdate:()=>c.textContent=Math.round(o.v)})});gsap.from('.band-t',{x:40,autoAlpha:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:'.band',start:'top 70%'}})}
