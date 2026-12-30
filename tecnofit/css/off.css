@@ -386,3 +386,4 @@ html[lang="en"] .hd-cta:after{content:"Contact"}
 .bai figcaption b{display:block;font:900 22px/1 var(--f);font-variation-settings:"wdth" 80;text-transform:uppercase;color:var(--k);margin-bottom:6px}
 .ba-sec+.s:not(.dk):not(.rd):not(.g2){padding-top:var(--pad)}
 @media (max-width:900px){.bag{grid-template-columns:1fr;gap:28px}}
+@media (max-width:900px){.fab{width:42px;height:42px;right:calc(10px + env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px))}.fab svg{width:22px;height:22px}.ft2{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}}

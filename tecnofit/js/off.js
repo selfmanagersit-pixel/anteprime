@@ -11,7 +11,11 @@ mega.addEventListener('click',e=>{if(e.target.closest('a'))open(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);if(hd.classList.contains('open'))bur.click()}});
 bur.addEventListener('click',()=>{const o=hd.classList.toggle('open');bur.setAttribute('aria-expanded',o);bur.setAttribute('aria-label',document.documentElement.lang==='en'?(o?'Close the menu':'Open the menu'):(o?'Chiudi il menu':'Apri il menu'));document.body.style.overflow=o?'hidden':''});
 $$('.mob a').forEach(a=>a.addEventListener('click',()=>{hd.classList.remove('open');bur.setAttribute('aria-expanded',false);document.body.style.overflow=''}));
-let ly=scrollY,ft;const sc=()=>{const y=scrollY,dn=y>ly+3,up=y<ly-3;hd.classList.toggle('solid',y>30);if(fab){if(y<innerHeight*.7||dn)fab.classList.remove('on');else if(up)fab.classList.add('on');clearTimeout(ft);if(y>innerHeight*.7)ft=setTimeout(()=>fab.classList.add('on'),900)}ly=y};
+let ly=scrollY,ft,blk=0;const vis=new Set();const fio=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));blk=vis.size;fabUp()},{rootMargin:'0px 0px -40px 0px'});$$('.ft2,.s.rd,.req,.hero3d,.hd.open').forEach(e=>fio.observe(e));
+const TX='p,h1,h2,h3,h4,li,a,b,span,dt,dd,button,label,input,figcaption,blockquote,small,em,strong,svg,use,i,.wm,.lnk,.lk,.btn,.tm';
+const covers=()=>{const l=fab.offsetLeft,t=fab.offsetTop,w=fab.offsetWidth,h=fab.offsetHeight;for(const [x,y] of [[l-4,t+h/2],[l+w/2,t-4],[l+w/2,t+h/2],[l+4,t+4],[l+w-4,t+h-4],[l+4,t+h-4]]){const e=document.elementFromPoint(x,y);if(!e||e===fab||fab.contains(e))continue;if(e.closest(TX))return true;if(e.tagName==='IMG'&&e.getBoundingClientRect().width<220)return true}return false};
+const fabUp=(show)=>{if(!fab)return;if(blk||scrollY<innerHeight*.7||covers())fab.classList.remove('on');else if(show)fab.classList.add('on')};
+const sc=()=>{const y=scrollY,dn=y>ly+3,up=y<ly-3;hd.classList.toggle('solid',y>30);if(fab){if(dn)fab.classList.remove('on');else if(up)fabUp(true);clearTimeout(ft);ft=setTimeout(()=>fabUp(true),900);fabUp(false)}ly=y};
 addEventListener('scroll',sc,{passive:true});sc();R.style.setProperty('--navh',hd.offsetHeight+'px');
 const jp=$$('.jump3 a');if(jp.length){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)jp.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});jp.forEach(a=>{const s=$(a.hash);s&&io.observe(s)})}
 const pk=$('.peek');
