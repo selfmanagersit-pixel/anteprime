@@ -22,8 +22,10 @@ if(lb&&g){let cur=0;const li=$('img',lb),cap=$('p',lb),vis=()=>$$('.tile',g).fil
   document.addEventListener('touchend',e=>{if(!lb.open||x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))dx<0?show(cur+1,1):show(cur-1,-1);x0=null},{passive:true});
   lb.addEventListener('close',()=>{document.body.style.overflow=''});
     $('.lb-x',lb).addEventListener('click',()=>lb.close());lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});}
-const ba=$('.ba');if(ba){const r=$('input',ba),set=v=>ba.style.setProperty('--p',v+'%');let touched=false;r.addEventListener('input',()=>{touched=true;set(r.value)});set(50);
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const t0=performance.now()+600;const step=t=>{if(touched)return;const k=Math.min(1,Math.max(0,(t-t0)/2400)),v=k<.45?50+40*Math.sin(k/.45*Math.PI/2):k<.8?90-75*((k-.45)/.35):15+35*((k-.8)/.2);set(v.toFixed(1));r.value=v;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}}
+const RMB=matchMedia('(prefers-reduced-motion: reduce)').matches;
+$$('.ba').forEach(ba=>{const r=$('input',ba),set=v=>ba.style.setProperty('--p',v+'%');let touched=false;r.addEventListener('input',()=>{touched=true;set(r.value)});set(50);
+  const sweep=()=>{if(RMB)return;const t0=performance.now()+300;const step=t=>{if(touched)return;const k=Math.min(1,Math.max(0,(t-t0)/2200)),v=k<.45?50+40*Math.sin(k/.45*Math.PI/2):k<.8?90-75*((k-.45)/.35):15+35*((k-.8)/.2);set(v.toFixed(1));r.value=v;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+  const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();sweep()}},{threshold:.6});io.observe(ba)});
 const msg=$('#msg');
 if(msg){const st={m:'',p:''},city=$('#city'),br=$('#brand'),send=$('#send');
   const draw=()=>{const c=city.value.trim(),bm=br?br.value.trim():'',L=EN?['Hi Antonio, I need assistance.',st.m&&'Machine: '+st.m,bm&&'Make and model: '+bm,st.p&&'Request: '+st.p,c&&'Location: '+c,"I'm sending a photo below."]:['Ciao Antonio, ho bisogno di assistenza.',st.m&&'Macchina: '+st.m,bm&&'Marca e modello: '+bm,st.p&&'Richiesta: '+st.p,c&&'Zona: '+c,'Ti mando una foto qui sotto.'];const t=L.filter(Boolean).join('\n');msg.textContent=t;send.href='https://wa.me/393760809432?text='+encodeURIComponent(t)};
