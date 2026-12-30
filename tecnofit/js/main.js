@@ -28,7 +28,7 @@ $$('.ba').forEach(ba=>{const r=$('input',ba),set=v=>ba.style.setProperty('--p',v
   const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();sweep()}},{threshold:.6});io.observe(ba)});
 const msg=$('#msg');
 if(msg){const st={m:'',p:''},city=$('#city'),br=$('#brand'),send=$('#send');
-  const draw=()=>{const c=city.value.trim(),bm=br?br.value.trim():'',L=EN?['Hi Antonio, I need assistance.',st.m&&'Machine: '+st.m,bm&&'Make and model: '+bm,st.p&&'Request: '+st.p,c&&'Location: '+c,"I'm sending a photo below."]:['Ciao Antonio, ho bisogno di assistenza.',st.m&&'Macchina: '+st.m,bm&&'Marca e modello: '+bm,st.p&&'Richiesta: '+st.p,c&&'Zona: '+c,'Ti mando una foto qui sotto.'];const t=L.filter(Boolean).join('\n');msg.textContent=t;send.href='https://wa.me/393760809432?text='+encodeURIComponent(t)};
+  const draw=()=>{const c=city.value.trim(),bm=br?br.value.trim():'',L=EN?['Hi Antonio, I need assistance.',st.m&&'Machine: '+st.m,bm&&'Make and model: '+bm,st.p&&'Request: '+st.p,c&&'Location: '+c,"I'm attaching a photo."]:['Ciao Antonio, ho bisogno di assistenza.',st.m&&'Macchina: '+st.m,bm&&'Marca e modello: '+bm,st.p&&'Richiesta: '+st.p,c&&'Zona: '+c,'Ti allego una foto.'];const t=L.filter(Boolean).join('\n');msg.textContent=t;send.href='https://wa.me/393760809432?text='+encodeURIComponent(t)};
   $$('.opts').forEach(o=>o.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';$$('button',o).forEach(x=>x.setAttribute('aria-pressed',x===b&&on));st[o.dataset.k]=on?b.textContent:'';draw()}));
   city.addEventListener('input',draw);br&&br.addEventListener('input',draw);draw();}
 $$('.card').forEach((c,i)=>c.style.setProperty('--i',i));
