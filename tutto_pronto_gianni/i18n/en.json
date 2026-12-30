@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Tutto Pronto da Gianni · Seafood restaurant, pizzeria and fry shop in Torre Canne",
-    "desc": "Seafood, pizza and fried classics on the Torre Canne seafront, a stone's throw from the lighthouse. Book on WhatsApp.",
+    "desc": "Seafood, pizza and fried classics on the Torre Canne seafront, a stone's throw from the lighthouse. Book by phone.",
     "title_menu": "Menu · Tutto Pronto da Gianni",
     "desc_menu": "Lunch and dinner menu at Tutto Pronto da Gianni in Torre Canne, in 4 languages.",
     "title_privacy": "Privacy · Tutto Pronto da Gianni",
@@ -13,7 +13,7 @@
     "nav_galleria": "Gallery",
     "nav_dove": "Find us",
     "prenota": "Book",
-    "prenota_wa": "Book on WhatsApp",
+    "prenota_wa": "Call to book",
     "chiama": "Call the restaurant",
     "menu_apri": "Open menu",
     "menu_chiudi": "Close menu",
@@ -23,13 +23,14 @@
   },
   "hero": {
     "eyebrow": "Torre Canne · Apulia",
-    "t1": "All set,",
-    "t2": "just steps from the lighthouse.",
-    "lead": "Seafood, pizza and a fry shop on the seafront. The light comes on, the kitchen opens.",
+    "t1": "Tutto Pronto",
+    "t2": "da Gianni",
+    "lead": "Traditional Apulian restaurant and pizzeria on the Torre Canne seafront.",
     "menu_oggi": "Today's menu",
     "menu_pranzo": "Lunch menu",
     "menu_cena": "Dinner menu",
-    "prenota": "Book"
+    "prenota": "Book",
+    "claim": "A place that pampers you, just like being at home."
   },
   "man": {
     "sign": "from the Torre Canne seafront",

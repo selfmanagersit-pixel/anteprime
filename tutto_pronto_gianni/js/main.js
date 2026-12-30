@@ -87,7 +87,7 @@ else {
     .fromTo('.beam__cone', { opacity: 0 }, { opacity: 1, duration: .8, ease: 'power2.out' }, .55)
     .to('.hero__txt .eyebrow', { opacity: 1, duration: .5 }, .5)
     .to('.h1 .ln>span', { y: 0, duration: .8, stagger: .12 }, .5)
-    .to('.lead', { opacity: 1, duration: .5 }, .85)
+    .to('.hero__claim, .lead', { opacity: 1, duration: .5 }, .85)
     .to('.hero__cta', { opacity: 1, duration: .35 }, .75)
     .to('.hd', { opacity: 1, duration: .5 }, .7)
     .set({}, {}, 1.8);

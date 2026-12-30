@@ -191,9 +191,9 @@ body:not(.is-intro) .lamp{animation:tp-lamp 3s ease-in-out infinite alternate}
 
 /* intro: stato iniziale solo con JS attivo */
 .js .is-intro .h1 .ln>span{transform:translateY(105%)}
-.js .is-intro .hero__txt .eyebrow,.js .is-intro .lead,.js .is-intro .hero__cta,.js .is-intro .hd{opacity:0}
+.js .is-intro .hero__txt .eyebrow,.js .is-intro .lead,.js .is-intro .hero__claim,.js .is-intro .hero__cta,.js .is-intro .hd{opacity:0}
 .js .is-intro .faro{opacity:.35}
-.js .is-intro:not(.intro-run) .h1 .ln>span,.js .is-intro:not(.intro-run) .hero__txt .eyebrow,.js .is-intro:not(.intro-run) .lead,.js .is-intro:not(.intro-run) .hero__cta,.js .is-intro:not(.intro-run) .hd,.js .is-intro:not(.intro-run) .faro,.js .is-intro:not(.intro-run) .lamp,.js .is-intro:not(.intro-run) .beam__cone{animation:tp-salva 0s 2.5s forwards}
+.js .is-intro:not(.intro-run) .h1 .ln>span,.js .is-intro:not(.intro-run) .hero__txt .eyebrow,.js .is-intro:not(.intro-run) .lead,.js .is-intro:not(.intro-run) .hero__claim,.js .is-intro:not(.intro-run) .hero__cta,.js .is-intro:not(.intro-run) .hd,.js .is-intro:not(.intro-run) .faro,.js .is-intro:not(.intro-run) .lamp,.js .is-intro:not(.intro-run) .beam__cone{animation:tp-salva 0s 2.5s forwards}
 @keyframes tp-salva{to{opacity:1;transform:none}}
 
 @media (prefers-reduced-motion:reduce){

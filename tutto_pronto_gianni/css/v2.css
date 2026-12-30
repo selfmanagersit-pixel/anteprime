@@ -78,3 +78,6 @@
 .dove__info,.dove__mappa{min-width:0}
 .dove__mappa{width:100%;max-width:100%;height:auto;align-self:start}
 @media (min-width:900px){.dove__in{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
+
+.hero__claim{position:relative;margin-top:clamp(14px,2vw,22px);max-width:20em;font:400 clamp(21px,2.3vw,30px)/1.25 Federo,serif;color:var(--crema)}
+.hero__claim+.lead{margin-top:clamp(10px,1.4vw,16px)}

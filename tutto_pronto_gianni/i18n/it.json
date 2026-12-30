@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Tutto Pronto da Gianni · Ristorante, pizzeria e friggitoria a Torre Canne",
-    "desc": "Cucina di mare, pizzeria e friggitoria sul lungomare di Torre Canne, a due passi dal faro. Prenota su WhatsApp.",
+    "desc": "Cucina di mare, pizzeria e friggitoria sul lungomare di Torre Canne, a due passi dal faro. Prenota con una telefonata.",
     "title_menu": "Menù · Tutto Pronto da Gianni",
     "desc_menu": "Il menù di pranzo e cena di Tutto Pronto da Gianni a Torre Canne, in 4 lingue.",
     "title_privacy": "Privacy · Tutto Pronto da Gianni",
@@ -13,7 +13,7 @@
     "nav_galleria": "Galleria",
     "nav_dove": "Dove siamo",
     "prenota": "Prenota",
-    "prenota_wa": "Prenota su WhatsApp",
+    "prenota_wa": "Chiama per prenotare",
     "chiama": "Chiama il ristorante",
     "menu_apri": "Apri il menu",
     "menu_chiudi": "Chiudi il menu",
@@ -23,13 +23,14 @@
   },
   "hero": {
     "eyebrow": "Torre Canne · Puglia",
-    "t1": "Tutto pronto,",
-    "t2": "a due passi dal faro.",
-    "lead": "Cucina di mare, pizzeria e friggitoria sul lungomare. Si accende la luce, si apre la cucina.",
+    "t1": "Tutto Pronto",
+    "t2": "da Gianni",
+    "lead": "Ristorante pizzeria tipica pugliese, sul lungomare di Torre Canne.",
     "menu_oggi": "Menù di oggi",
     "menu_pranzo": "Menù pranzo",
     "menu_cena": "Menù cena",
-    "prenota": "Prenota"
+    "prenota": "Prenota",
+    "claim": "Un posto che ti fa sentire coccolato come a casa tua."
   },
   "man": {
     "sign": "dal lungomare di Torre Canne",
@@ -189,7 +190,7 @@
     "vuoto_filtro": "Nessun piatto da asporto in questo menù.",
     "errore": "Il menù non si è caricato. Riprova tra poco o chiedi al personale.",
     "riprova": "Riprova",
-    "nota": "Per allergie o intolleranze chiedi al personale prima di ordinare.",
+    "nota": "Per allergie o intolleranze chiedere al personale prima di ordinare.",
     "legenda": "Allergeni",
     "allergeni": "Allergeni",
     "esempio": "[DA CONFERMARE: menù di esempio]",

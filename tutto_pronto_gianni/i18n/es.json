@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Tutto Pronto da Gianni · Restaurante, pizzería y freiduría en Torre Canne",
-    "desc": "Cocina de mar, pizzería y freiduría en el paseo marítimo de Torre Canne, a dos pasos del faro. Reserva por WhatsApp.",
+    "desc": "Cocina de mar, pizzería y freiduría en el paseo marítimo de Torre Canne, a dos pasos del faro. Reserva por teléfono.",
     "title_menu": "Carta · Tutto Pronto da Gianni",
     "desc_menu": "La carta de comida y cena de Tutto Pronto da Gianni en Torre Canne, en 4 idiomas.",
     "title_privacy": "Privacidad · Tutto Pronto da Gianni",
@@ -13,7 +13,7 @@
     "nav_galleria": "Galería",
     "nav_dove": "Dónde estamos",
     "prenota": "Reservar",
-    "prenota_wa": "Reserva por WhatsApp",
+    "prenota_wa": "Llama para reservar",
     "chiama": "Llamar al restaurante",
     "menu_apri": "Abrir el menú",
     "menu_chiudi": "Cerrar el menú",
@@ -23,13 +23,14 @@
   },
   "hero": {
     "eyebrow": "Torre Canne · Apulia",
-    "t1": "Todo listo,",
-    "t2": "a dos pasos del faro.",
-    "lead": "Cocina de mar, pizzería y freiduría frente al mar. Se enciende la luz, se abre la cocina.",
+    "t1": "Tutto Pronto",
+    "t2": "da Gianni",
+    "lead": "Restaurante pizzería típica de Apulia, en el paseo marítimo de Torre Canne.",
     "menu_oggi": "La carta de hoy",
     "menu_pranzo": "Carta del mediodía",
     "menu_cena": "Carta de la cena",
-    "prenota": "Reservar"
+    "prenota": "Reservar",
+    "claim": "Un lugar que te mima como en tu propia casa."
   },
   "man": {
     "sign": "desde el paseo marítimo de Torre Canne",

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Tutto Pronto da Gianni · Restaurant de poisson, pizzeria et friterie à Torre Canne",
-    "desc": "Cuisine de la mer, pizzeria et friterie sur le front de mer de Torre Canne, à deux pas du phare. Réservez sur WhatsApp.",
+    "desc": "Cuisine de la mer, pizzeria et friterie sur le front de mer de Torre Canne, à deux pas du phare. Réservez par téléphone.",
     "title_menu": "La carte · Tutto Pronto da Gianni",
     "desc_menu": "La carte du déjeuner et du dîner de Tutto Pronto da Gianni à Torre Canne, en 4 langues.",
     "title_privacy": "Confidentialité · Tutto Pronto da Gianni",
@@ -13,7 +13,7 @@
     "nav_galleria": "Galerie",
     "nav_dove": "Nous trouver",
     "prenota": "Réserver",
-    "prenota_wa": "Réserver sur WhatsApp",
+    "prenota_wa": "Appelez pour réserver",
     "chiama": "Appeler le restaurant",
     "menu_apri": "Ouvrir le menu",
     "menu_chiudi": "Fermer le menu",
@@ -23,13 +23,14 @@
   },
   "hero": {
     "eyebrow": "Torre Canne · Pouilles",
-    "t1": "Tout est prêt,",
-    "t2": "à deux pas du phare.",
-    "lead": "Cuisine de la mer, pizzeria et friterie sur le front de mer. La lumière s'allume, la cuisine ouvre.",
+    "t1": "Tutto Pronto",
+    "t2": "da Gianni",
+    "lead": "Restaurant pizzeria typique des Pouilles, sur le front de mer de Torre Canne.",
     "menu_oggi": "La carte du jour",
     "menu_pranzo": "Carte du déjeuner",
     "menu_cena": "Carte du dîner",
-    "prenota": "Réserver"
+    "prenota": "Réserver",
+    "claim": "Un endroit où l'on se sent chouchouté comme chez soi."
   },
   "man": {
     "sign": "depuis le front de mer de Torre Canne",
