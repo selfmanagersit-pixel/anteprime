@@ -22,11 +22,13 @@ if(lb&&g){let cur=0;const li=$('img',lb),cap=$('p',lb),vis=()=>$$('.tile',g).fil
   document.addEventListener('touchend',e=>{if(!lb.open||x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))dx<0?show(cur+1,1):show(cur-1,-1);x0=null},{passive:true});
   lb.addEventListener('close',()=>{document.body.style.overflow=''});
     $('.lb-x',lb).addEventListener('click',()=>lb.close());lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});}
+const ba=$('.ba');if(ba){const r=$('input',ba),set=v=>ba.style.setProperty('--p',v+'%');let touched=false;r.addEventListener('input',()=>{touched=true;set(r.value)});set(50);
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const t0=performance.now()+600;const step=t=>{if(touched)return;const k=Math.min(1,Math.max(0,(t-t0)/2400)),v=k<.45?50+40*Math.sin(k/.45*Math.PI/2):k<.8?90-75*((k-.45)/.35):15+35*((k-.8)/.2);set(v.toFixed(1));r.value=v;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}}
 const msg=$('#msg');
-if(msg){const st={m:$('.opts[data-k=m] [aria-pressed=true]').textContent,p:$('.opts[data-k=p] [aria-pressed=true]').textContent},city=$('#city'),send=$('#send');
-  const draw=()=>{const t=EN?`Hi Antonio, I need assistance.\nMachine: ${st.m}\nRequest: ${st.p}\nLocation: ${city.value.trim()||'to be confirmed'}\nI'm sending a photo below.`:`Ciao Antonio, ho bisogno di assistenza.\nMacchina: ${st.m}\nRichiesta: ${st.p}\nZona: ${city.value.trim()||'da indicare'}\nTi mando una foto qui sotto.`;msg.textContent=t;send.href='https://wa.me/393760809432?text='+encodeURIComponent(t)};
-  $$('.opts').forEach(o=>o.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('button',o).forEach(x=>x.setAttribute('aria-pressed',x===b));st[o.dataset.k]=b.textContent;draw()}));
-  city.addEventListener('input',draw);draw();}
+if(msg){const st={m:'',p:''},city=$('#city'),br=$('#brand'),send=$('#send');
+  const draw=()=>{const c=city.value.trim(),bm=br?br.value.trim():'',L=EN?['Hi Antonio, I need assistance.',st.m&&'Machine: '+st.m,bm&&'Make and model: '+bm,st.p&&'Request: '+st.p,c&&'Location: '+c,"I'm sending a photo below."]:['Ciao Antonio, ho bisogno di assistenza.',st.m&&'Macchina: '+st.m,bm&&'Marca e modello: '+bm,st.p&&'Richiesta: '+st.p,c&&'Zona: '+c,'Ti mando una foto qui sotto.'];const t=L.filter(Boolean).join('\n');msg.textContent=t;send.href='https://wa.me/393760809432?text='+encodeURIComponent(t)};
+  $$('.opts').forEach(o=>o.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';$$('button',o).forEach(x=>x.setAttribute('aria-pressed',x===b&&on));st[o.dataset.k]=on?b.textContent:'';draw()}));
+  city.addEventListener('input',draw);br&&br.addEventListener('input',draw);draw();}
 $$('.card').forEach((c,i)=>c.style.setProperty('--i',i));
 const items=$$('.svc-list li'),imgs=$$('.svc-frame [data-k]');
 const setSvc=k=>{items.forEach(l=>l.classList.toggle('on',l.dataset.k==k));imgs.forEach(i=>i.classList.toggle('on',i.dataset.k==k))};
@@ -49,12 +51,12 @@ mm.add('(prefers-reduced-motion: no-preference)',()=>{
   $$('.hero-media,.ph-media').forEach(m=>tl.from(m,{clipPath:'polygon(0 100%,100% 100%,100% 100%,0 100%)',duration:1.4,ease:'expo.inOut'},.1));
   if($('.hero'))gsap.to('.hero-media video',{yPercent:8,scale:1.06,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
   const c=$('.count');if(c){const o={v:0};c.textContent='0';ScrollTrigger.create({trigger:'.band',start:'top 80%',once:true,onEnter:()=>gsap.to(o,{v:48,duration:1.6,ease:'expo.out',onUpdate:()=>c.textContent=Math.round(o.v)})});gsap.from('.band-t',{x:40,autoAlpha:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:'.band',start:'top 70%'}})}
-  $$('main h2').filter(h=>!h.closest('.story,.k')&&!h.matches('.l,.xl')).forEach(h=>gsap.from(h,{y:40,autoAlpha:0,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 88%'}}));
-  ScrollTrigger.batch('.tile',{start:'top 92%',onEnter:b=>gsap.from(b,{clipPath:'polygon(0 0,100% 0,100% 0,0 0)',duration:1,ease:'expo.inOut',stagger:.06,clearProps:'clipPath'})});
+  $$('main h2').filter(h=>!h.closest('.story,.k')&&!h.matches('.l,.xl')).forEach(h=>gsap.from(h,{y:16,autoAlpha:0,duration:.5,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 92%'}}));
+  ScrollTrigger.batch('.tile',{start:'top 92%',onEnter:b=>gsap.from(b,{clipPath:'polygon(0 0,100% 0,100% 0,0 0)',duration:.5,ease:'power3.out',stagger:.03,clearProps:'clipPath'})});
   $$('.srow figure').forEach(f=>{gsap.from(f,{clipPath:'polygon(0 0,100% 0,100% 0,0 0)',duration:1.3,ease:'expo.inOut',scrollTrigger:{trigger:f,start:'top 80%'}});gsap.fromTo($('img',f),{yPercent:-6},{yPercent:0,ease:'none',scrollTrigger:{trigger:f,start:'top bottom',end:'bottom top',scrub:true}})});
   gsap.utils.toArray('.par-logos,.brands article,.contr li,.vals li,.contacts dl>div,.dia-ph img').forEach(el=>gsap.from(el,{y:40,autoAlpha:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 90%'}}));
   $$('.card img').forEach(i=>gsap.fromTo(i,{scale:1.15},{scale:1,ease:'none',scrollTrigger:{trigger:i.parentNode,start:'top bottom',end:'top 20%',scrub:true}}));
-  $$('.steps').forEach(s=>gsap.from($$('li',s),{y:24,autoAlpha:0,stagger:.08,duration:.8,ease:'expo.out',scrollTrigger:{trigger:s,start:'top 85%'}}));
+  $$('.steps').forEach(s=>gsap.from($$('li',s),{y:12,autoAlpha:0,stagger:.04,duration:.45,ease:'power3.out',scrollTrigger:{trigger:s,start:'top 92%'}}));
 });
 mm.add('(prefers-reduced-motion: reduce)',lit);
 mm.add('(min-width: 901px)',()=>{

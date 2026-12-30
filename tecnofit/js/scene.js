@@ -3,7 +3,7 @@ const pin=document.querySelector('.st-pin'),story=document.getElementById('story
 if(!pin||!window.THREE||!window.gsap)return;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let gl;try{const c=document.createElement('canvas');gl=c.getContext('webgl')||c.getContext('experimental-webgl')}catch(e){}
-if(!gl||RM){document.documentElement.classList.add('no3d');return}
+if(!gl||RM||innerWidth<901){document.documentElement.classList.add('no3d');return}
 document.documentElement.classList.add('has3d');
 gsap.registerPlugin(ScrollTrigger);
 const mob=()=>innerWidth<901;
